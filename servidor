@@ -1,0 +1,25 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+
+func inicio(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintln(w, "VARGA chat saluda a profe Ivan")
+}
+
+
+func despedida(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintln(w, "VARGA chat despidiendo a profe Ivan, buen dia")
+}
+
+func main() {
+	http.HandleFunc("/", inicio)
+	http.HandleFunc("/bye", despedida)
+
+	fmt.Println("Servidor iniciado en http://localhost:8080")
+
+	http.ListenAndServe(":8080", nil)
+}
